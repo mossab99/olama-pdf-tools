@@ -1,0 +1,65 @@
+<?php
+declare(strict_types=1);
+
+namespace Olama\PdfTools\Support;
+
+class ErrorCodes {
+    public const QPDF_MISSING                    = 'qpdf_missing';
+    public const QPDF_INVALID_BINARY             = 'qpdf_invalid_binary';
+    public const QPDF_NOT_EXECUTABLE             = 'qpdf_not_executable';
+    public const QPDF_CAPABILITY_MISSING         = 'qpdf_capability_missing';
+    public const INVALID_PDF                     = 'invalid_pdf';
+    public const ENCRYPTED_PDF                   = 'encrypted_pdf';
+    public const INCORRECT_PASSWORD              = 'incorrect_password';
+    public const INVALID_PAGE_RANGE              = 'invalid_page_range';
+    public const DUPLICATE_PAGE                  = 'duplicate_page';
+    public const PAGE_OUT_OF_BOUNDS              = 'page_out_of_bounds';
+    public const TOO_MANY_OUTPUTS                = 'too_many_outputs';
+    public const UPLOAD_TOO_LARGE                = 'upload_too_large';
+    public const PAGE_LIMIT_EXCEEDED             = 'page_limit_exceeded';
+    public const ACTIVE_JOB_LIMIT_EXCEEDED       = 'active_job_limit_exceeded';
+    public const TEMPORARY_STORAGE_UNAVAILABLE   = 'temporary_storage_unavailable';
+    public const SECRET_STORAGE_FAILED           = 'secret_storage_failed';
+    public const ZIP_EXTENSION_MISSING           = 'zip_extension_missing';
+    public const QUEUE_UNAVAILABLE               = 'queue_unavailable';
+    public const QUEUE_DISPATCH_FAILED           = 'queue_dispatch_failed';
+    public const JOB_LOCK_FAILED                 = 'job_lock_failed';
+    public const PROCESSING_TIMEOUT               = 'processing_timeout';
+    public const PROCESSING_FAILED                = 'processing_failed';
+    public const PACKAGE_VALIDATION_FAILED        = 'package_validation_failed';
+    public const JOB_STALLED                     = 'job_stalled';
+    public const RETRY_LIMIT_REACHED             = 'retry_limit_reached';
+    public const DOWNLOAD_EXPIRED                = 'download_expired';
+    public const PERMISSION_DENIED               = 'permission_denied';
+    public const ACADEMIC_PLUGIN_UNAVAILABLE     = 'academic_plugin_unavailable';
+    public const ACADEMIC_CONTEXT_INVALID        = 'academic_context_invalid';
+    public const BOOK_PROJECT_NOT_FOUND          = 'book_project_not_found';
+    public const BOOK_PROJECT_ACCESS_DENIED      = 'book_project_access_denied';
+    public const BOOK_SOURCE_MISSING             = 'book_source_missing';
+    public const BOOK_SOURCE_CHANGED             = 'book_source_changed';
+    public const PROJECT_CHANGED_AFTER_QUEUE     = 'project_changed_after_queue';
+    public const MAPPING_INCOMPLETE               = 'mapping_incomplete';
+    public const MAPPING_INVALID                  = 'mapping_invalid';
+    public const FILENAME_TEMPLATE_INVALID       = 'filename_template_invalid';
+    public const MANIFEST_GENERATION_FAILED      = 'manifest_generation_failed';
+    public const LESSON_SPLIT_FAILED              = 'lesson_split_failed';
+    public const PROJECT_SOURCE_EXPIRED          = 'project_source_expired';
+    public const WATERMARK_DISABLED              = 'watermark_disabled';
+    public const WATERMARK_PROFILE_NOT_FOUND     = 'watermark_profile_not_found';
+    public const WATERMARK_SNAPSHOT_INVALID      = 'watermark_snapshot_invalid';
+    public const WATERMARK_IMAGE_INVALID         = 'watermark_image_invalid';
+    public const WATERMARK_IMAGE_HASH_MISMATCH   = 'watermark_image_hash_mismatch';
+    public const WATERMARK_LAYER_FAILED          = 'watermark_layer_generation_failed';
+    public const WATERMARK_APPLICATION_FAILED    = 'watermark_application_failed';
+    public const WATERMARK_OUTPUT_INVALID        = 'watermark_output_invalid';
+    public const DRIVE_OAUTH_STATE_INVALID       = 'drive_oauth_state_invalid';
+    public const DRIVE_TOKEN_REFRESH_FAILED      = 'drive_token_refresh_failed';
+    public const DRIVE_RECONNECT_REQUIRED        = 'drive_reconnect_required';
+    public const DRIVE_ROOT_INACCESSIBLE         = 'drive_root_inaccessible';
+    public const DRIVE_FOLDER_CONFLICT           = 'drive_folder_conflict';
+    public const DRIVE_LOCAL_OUTPUTS_MISSING     = 'drive_local_outputs_missing';
+    public const DRIVE_LOCAL_HASH_MISMATCH       = 'drive_local_hash_mismatch';
+    public const DRIVE_UPLOAD_FAILED             = 'drive_upload_failed';
+    public const DRIVE_VERIFICATION_FAILED       = 'drive_verification_failed';
+    public const DRIVE_SYNC_STALLED              = 'drive_sync_stalled';
+}

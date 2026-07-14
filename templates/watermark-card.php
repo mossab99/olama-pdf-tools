@@ -1,0 +1,21 @@
+<?php if(!defined('ABSPATH'))exit;$wmPrefix=$wmPrefix??'pdf'; ?>
+<section class="olama-pdf-card watermark-card" id="<?php echo esc_attr($wmPrefix); ?>-watermark-card">
+ <details><summary><strong><span class="dashicons dashicons-art"></span> <?php esc_html_e('Watermark','olama-pdf-tools'); ?></strong> <span class="wm-summary" aria-live="polite"><?php esc_html_e('No watermark','olama-pdf-tools'); ?></span></summary>
+  <div class="wm-controls" data-prefix="<?php echo esc_attr($wmPrefix); ?>">
+   <fieldset><legend class="screen-reader-text"><?php esc_html_e('Watermark source','olama-pdf-tools'); ?></legend>
+    <label><input type="radio" name="<?php echo esc_attr($wmPrefix); ?>-wm-choice" value="none" checked> <?php esc_html_e('No watermark','olama-pdf-tools'); ?></label>
+    <label><input type="radio" name="<?php echo esc_attr($wmPrefix); ?>-wm-choice" value="profile"> <?php esc_html_e('Saved profile','olama-pdf-tools'); ?></label>
+    <label class="wm-custom-choice"><input type="radio" name="<?php echo esc_attr($wmPrefix); ?>-wm-choice" value="custom"> <?php esc_html_e('Custom for this job or project','olama-pdf-tools'); ?></label>
+   </fieldset>
+   <p class="wm-required notice notice-warning inline" hidden><?php esc_html_e('This watermark is required by the administrator.','olama-pdf-tools'); ?></p>
+   <div class="wm-profile-fields" hidden><label><?php esc_html_e('Profile','olama-pdf-tools'); ?> <select class="wm-profile"><option value=""><?php esc_html_e('Select profile','olama-pdf-tools'); ?></option></select></label><button type="button" class="button wm-reset"><?php esc_html_e('Reset to profile defaults','olama-pdf-tools'); ?></button></div>
+   <div class="wm-custom-fields" hidden>
+    <div class="wm-grid"><label><?php esc_html_e('Type','olama-pdf-tools'); ?><select class="wm-type"><option value="text">Text</option><option value="image">Image</option><option value="text_and_image">Text and image</option></select></label><label><?php esc_html_e('Mode','olama-pdf-tools'); ?><select class="wm-mode"><option value="overlay">Overlay</option><option value="underlay">Underlay</option></select></label><label><?php esc_html_e('Pages','olama-pdf-tools'); ?><select class="wm-scope"><option value="all_pages">All pages</option><option value="first_page_only">First page only</option></select></label></div>
+    <div class="wm-text-fields"><label><?php esc_html_e('Watermark text','olama-pdf-tools'); ?><textarea class="wm-text" rows="2" dir="auto" maxlength="150"></textarea></label><div class="wm-grid"><label><?php esc_html_e('Size (pt)','olama-pdf-tools'); ?><input class="wm-text-size" type="number" min="8" max="144" value="42"></label><label><?php esc_html_e('Color','olama-pdf-tools'); ?><input class="wm-color" type="color" value="#777777"></label><label><?php esc_html_e('Opacity (%)','olama-pdf-tools'); ?><input class="wm-text-opacity" type="number" min="1" max="100" value="12"></label><label><?php esc_html_e('Rotation','olama-pdf-tools'); ?><input class="wm-rotation" type="number" min="-180" max="180" value="-35"></label><label><?php esc_html_e('Position','olama-pdf-tools'); ?><select class="wm-text-position"></select></label></div></div>
+    <div class="wm-image-fields" hidden><label><?php esc_html_e('PNG or JPEG image','olama-pdf-tools'); ?><input class="wm-image" type="file" accept="image/png,image/jpeg"></label><span class="wm-image-status" aria-live="polite"></span><div class="wm-grid"><label><?php esc_html_e('Scale (% page width)','olama-pdf-tools'); ?><input class="wm-image-scale" type="number" min="1" max="100" value="20"></label><label><?php esc_html_e('Opacity (%)','olama-pdf-tools'); ?><input class="wm-image-opacity" type="number" min="1" max="100" value="15"></label><label><?php esc_html_e('Position','olama-pdf-tools'); ?><select class="wm-image-position"></select></label></div></div>
+   </div>
+   <p class="wm-validation" role="status" aria-live="polite"></p>
+   <p><label><?php esc_html_e('Preview PDF page','olama-pdf-tools'); ?> <input class="wm-preview-page small-text" type="number" min="1" value="1"></label> <button type="button" class="button wm-preview"><?php esc_html_e('Generate secure preview','olama-pdf-tools'); ?></button></p>
+  </div>
+ </details>
+</section>

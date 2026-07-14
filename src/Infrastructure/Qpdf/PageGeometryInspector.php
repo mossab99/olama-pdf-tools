@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+namespace Olama\PdfTools\Infrastructure\Qpdf;
+use Exception;use Olama\PdfTools\Domain\PageGeometry;
+final class PageGeometryInspector {
+ public function inspect(string $pdf):array{$binary=QpdfLocator::locate();if(!$binary)throw new Exception('watermark_geometry_unsupported');$pages=QpdfRunner::run([$binary,'--show-pages',$pdf],null,60);if(!$pages->isSuccess())throw new Exception('watermark_geometry_unsupported');preg_match_all('/^page\s+\d+:\s+(\d+)\s+\d+\s+R/mi',$pages->stdout,$m);if(empty($m[1]))throw new Exception('watermark_geometry_unsupported');$out=[];foreach($m[1] as $object)$out[]=$this->objectGeometry($binary,$pdf,(int)$object);return$out;}
+ private function objectGeometry(string $binary,string $pdf,int $object):PageGeometry{$seen=[];$crop=null;$media=null;$rotation=null;while($object>0&&!isset($seen[$object])){$seen[$object]=true;$result=QpdfRunner::run([$binary,"--show-object={$object}",$pdf],null,30);if(!$result->isSuccess())break;$text=$result->stdout;if(null===$crop&&preg_match('#/CropBox\s*\[\s*([-0-9.]+)\s+([-0-9.]+)\s+([-0-9.]+)\s+([-0-9.]+)\s*\]#',$text,$v))$crop=array_map('floatval',array_slice($v,1));if(null===$media&&preg_match('#/MediaBox\s*\[\s*([-0-9.]+)\s+([-0-9.]+)\s+([-0-9.]+)\s+([-0-9.]+)\s*\]#',$text,$v))$media=array_map('floatval',array_slice($v,1));if(null===$rotation&&preg_match('#/Rotate\s+(-?\d+)#',$text,$v))$rotation=(int)$v[1];if(($crop||$media)&&null!==$rotation)break;$object=preg_match('#/Parent\s+(\d+)\s+\d+\s+R#',$text,$v)?(int)$v[1]:0;}$box=$crop??$media;if(!$box)throw new Exception('watermark_geometry_unsupported');$r=((int)($rotation??0)%360+360)%360;return new PageGeometry(abs($box[2]-$box[0]),abs($box[3]-$box[1]),$r,$crop?'CropBox':'MediaBox');}
+}

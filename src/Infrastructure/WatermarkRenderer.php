@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+namespace Olama\PdfTools\Infrastructure;
+use Exception;
+use Olama\PdfTools\Domain\PageGeometry;
+final class WatermarkRenderer {
+    public function render(array $snapshot,array $geometries,string $imagePath,string $output):void{
+        if(!class_exists('\TCPDF'))throw new Exception('watermark_layer_generation_failed');
+        $pdf=new \TCPDF('P','pt',[612,792],true,'UTF-8',false);$pdf->SetCreator('Olama PDF Tools');$pdf->SetAuthor('Olama');$pdf->SetTitle('Private watermark layer');$pdf->setPrintHeader(false);$pdf->setPrintFooter(false);$pdf->SetMargins(0,0,0);$pdf->SetAutoPageBreak(false,0);$pdf->setImageScale(1);
+        foreach($geometries as $g){if(!$g instanceof PageGeometry)throw new Exception('watermark_geometry_unsupported');$pdf->AddPage($g->width>$g->height?'L':'P',[$g->width,$g->height],false,false);if(in_array($snapshot['watermark_type'],['image','text_and_image'],true))$this->image($pdf,$snapshot,$g,$imagePath);if(in_array($snapshot['watermark_type'],['text','text_and_image'],true))$this->text($pdf,$snapshot,$g);}
+        $parent=dirname($output);if(!is_dir($parent)&&!wp_mkdir_p($parent))throw new Exception('watermark_layer_generation_failed');$pdf->Output($output,'F');if(!is_file($output)||filesize($output)<1)throw new Exception('watermark_layer_generation_failed');
+    }
+    private function text(\TCPDF $pdf,array $s,PageGeometry $g):void{$size=(float)$s['text_font_size'];$pdf->SetFont('dejavusans','',$size,'',true);[$r,$gr,$b]=$this->rgb($s['text_color']);$pdf->SetTextColor($r,$gr,$b);$pdf->SetAlpha((float)$s['text_opacity']/100);$text=(string)$s['text_content'];$boxWidth=min($g->width*.9,max($size*4,$g->width*.72));$boxHeight=min($g->height*.45,max($size*1.8,$size*(substr_count($text,"\n")+1)*1.6));[$x,$y]=$this->position($s['text_position'],$g,$boxWidth,$boxHeight,(float)$s['text_margin_x'],(float)$s['text_margin_y']);$rtl=(bool)preg_match('/[\x{0600}-\x{06FF}]/u',$text);$pdf->StartTransform();$pdf->Rotate((float)$s['text_rotation'],$x+$boxWidth/2,$y+$boxHeight/2);$pdf->setRTL($rtl);$pdf->SetXY($x,$y);$pdf->MultiCell($boxWidth,$size*1.25,$text,0,'C',false,1,'','',true,0,false,true,$boxHeight,'M',true);$pdf->setRTL(false);$pdf->StopTransform();$pdf->SetAlpha(1);}
+    private function image(\TCPDF $pdf,array $s,PageGeometry $g,string $path):void{if(!is_file($path))throw new Exception('watermark_image_missing');$w=$g->width*((float)$s['image_scale']/100);$ratio=(float)$s['image_height']>0?(float)$s['image_width']/(float)$s['image_height']:1;$h=$w/max(.01,$ratio);if($h>$g->height*.9){$h=$g->height*.9;$w=$h*$ratio;}[$x,$y]=$this->position($s['image_position'],$g,$w,$h,(float)$s['image_margin_x'],(float)$s['image_margin_y']);$pdf->SetAlpha((float)$s['image_opacity']/100);$pdf->Image($path,$x,$y,$w,$h,'PNG','','',false,300,'',false,false,0,true,false,false);$pdf->SetAlpha(1);}
+    private function position(string $p,PageGeometry $g,float $w,float $h,float $mx,float $my):array{$left=min($mx,max(0,$g->width-$w));$right=max(0,$g->width-$w-$mx);$top=min($my,max(0,$g->height-$h));$bottom=max(0,$g->height-$h-$my);return match($p){'top_left'=>[$left,$top],'top_center'=>[($g->width-$w)/2,$top],'top_right'=>[$right,$top],'bottom_left'=>[$left,$bottom],'bottom_center'=>[($g->width-$w)/2,$bottom],'bottom_right'=>[$right,$bottom],default=>[($g->width-$w)/2,($g->height-$h)/2]};}
+    private function rgb(string $hex):array{return[hexdec(substr($hex,1,2)),hexdec(substr($hex,3,2)),hexdec(substr($hex,5,2))];}
+}
