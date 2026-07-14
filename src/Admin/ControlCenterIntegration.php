@@ -50,6 +50,14 @@ class ControlCenterIntegration {
                     'capability' => 'manage_olama_pdf_tools', 
                     'color'      => '#e11d48' 
                 ],
+                [
+                    'id'         => 'pdf.watermark_profiles',
+                    'label'      => __( 'Watermark Profiles', 'olama-pdf-tools' ),
+                    'icon'       => 'dashicons-art',
+                    'url'        => admin_url( 'admin.php?page=olama-pdf-tools&tab=watermark-profiles' ),
+                    'capability' => 'manage_options',
+                    'color'      => '#e11d48'
+                ],
                 [ 
                     'id'         => 'pdf.settings', 
                     'label'      => __( 'Settings & Diagnostics', 'olama-pdf-tools' ), 
