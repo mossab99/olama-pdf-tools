@@ -3,7 +3,7 @@
  * Plugin Name: Olama PDF Tools
  * Plugin URI:  https://olama.edu.jo/
  * Description: Securely split, watermark, package, and optionally publish PDF book outputs to personal Google Drive.
- * Version:     2.2.1
+ * Version:     2.2.2
  * Author:      Olama
  * Text Domain: olama-pdf-tools
  * Domain Path: /languages
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'OLAMA_PDF_TOOLS_VERSION',  '2.2.1' );
+define( 'OLAMA_PDF_TOOLS_VERSION',  '2.2.2' );
 define( 'OLAMA_PDF_TOOLS_FILE',     __FILE__ );
 define( 'OLAMA_PDF_TOOLS_PATH',     plugin_dir_path( __FILE__ ) );
 define( 'OLAMA_PDF_TOOLS_URL',      plugin_dir_url( __FILE__ ) );

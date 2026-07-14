@@ -37,6 +37,7 @@ class AdminPage {
         wp_enqueue_script('olama-pdf-tools-watermark-profiles',OLAMA_PDF_TOOLS_URL.'assets/js/watermark-profiles.js',['olama-pdf-tools-script'],OLAMA_PDF_TOOLS_VERSION,true);
         wp_enqueue_script( 'olama-pdf-tools-books', OLAMA_PDF_TOOLS_URL . 'assets/js/books.js', [ 'olama-pdf-tools-script','olama-pdf-tools-watermarks' ], OLAMA_PDF_TOOLS_VERSION, true );
         wp_enqueue_script( 'olama-pdf-tools-drive', OLAMA_PDF_TOOLS_URL . 'assets/js/google-drive.js', [ 'olama-pdf-tools-script','olama-pdf-tools-books' ], OLAMA_PDF_TOOLS_VERSION, true );
+        wp_enqueue_script( 'olama-pdf-tools-drive-folder-link', OLAMA_PDF_TOOLS_URL . 'assets/js/google-drive-folder-link.js', [ 'olama-pdf-tools-drive' ], OLAMA_PDF_TOOLS_VERSION, true );
 
         wp_localize_script( 'olama-pdf-tools-script', 'olamaPdfTools', [
             'apiUrl'        => esc_url_raw( rest_url( 'olama-pdf-tools/v1' ) ),
