@@ -11,7 +11,6 @@ class Activation {
     public static function activate(): void {
         self::checkRequirements();
         self::createTables();
-        self::grantCapabilities();
         self::scheduleEvents();
     }
 
