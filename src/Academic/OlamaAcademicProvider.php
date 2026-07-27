@@ -6,16 +6,16 @@ namespace Olama\PdfTools\Academic;
 use Exception;
 
 /**
- * Adapter for the authoritative academic module currently supplied by Olama School.
- * It deliberately calls the module's public read APIs instead of duplicating curriculum SQL.
+ * Core supplies year/semester definitions; School supplies curriculum content.
  */
 final class OlamaAcademicProvider implements AcademicProviderInterface {
     private const REQUIRED_CLASSES = [
-        'Olama_School_Academic', 'Olama_School_Grade', 'Olama_School_Subject',
+        'Olama_School_Grade', 'Olama_School_Subject',
         'Olama_School_Unit', 'Olama_School_Lesson',
     ];
 
     public function isAvailable(): bool {
+        if ( ! \function_exists( 'olama_core' ) || ! \method_exists( \olama_core(), 'academic_calendar' ) ) return false;
         foreach ( self::REQUIRED_CLASSES as $class ) if ( ! class_exists( $class ) ) return false;
         return true;
     }
@@ -26,12 +26,14 @@ final class OlamaAcademicProvider implements AcademicProviderInterface {
 
     public function years(): array {
         $this->requireAvailable();
-        return array_values( array_filter( array_map( fn( $row ) => [ 'id'=>(int)$row->id, 'name'=>trim((string)$row->year_name), 'active'=>!empty($row->is_active) ], \Olama_School_Academic::get_years() ?: [] ), fn($row)=>$row['id']>0&&''!==$row['name'] ) );
+        $current = \olama_core()->academic_context()->current();
+        return array_values( array_filter( array_map( fn( $row ) => [ 'id'=>(int)$row->id, 'name'=>trim((string)($row->code ?: $row->year_name)), 'active'=>$current&&(int)$current->academic_year_id===(int)$row->id ], \olama_core()->academic_calendar()->years() ?: [] ), fn($row)=>$row['id']>0&&''!==$row['name'] ) );
     }
 
     public function semesters( int $yearId ): array {
         $this->requireAvailable();
-        return array_values( array_filter( array_map( fn( $row ) => [ 'id'=>(int)$row->id, 'name'=>trim((string)$row->semester_name), 'academic_year_id'=>(int)$row->academic_year_id, 'active'=>!empty($row->is_active) ], \Olama_School_Academic::get_semesters( $yearId ) ?: [] ), fn($row)=>$row['id']>0&&''!==$row['name']&&$row['academic_year_id']===$yearId ) );
+        $current = \olama_core()->academic_context()->current();
+        return array_values( array_filter( array_map( fn( $row ) => [ 'id'=>(int)$row->id, 'name'=>trim((string)$row->semester_name), 'academic_year_id'=>(int)$row->academic_year_id, 'active'=>$current&&(int)$current->semester_id===(int)$row->id ], \olama_core()->academic_calendar()->semesters( $yearId ) ?: [] ), fn($row)=>$row['id']>0&&''!==$row['name']&&$row['academic_year_id']===$yearId ) );
     }
 
     public function grades(): array {
@@ -46,9 +48,9 @@ final class OlamaAcademicProvider implements AcademicProviderInterface {
 
     public function validateContext( int $yearId, int $semesterId, int $gradeId, int $subjectId ): array {
         $this->requireAvailable();
-        $year = \Olama_School_Academic::get_year( $yearId );
+        $year = \olama_core()->academic_calendar()->year( $yearId );
         if ( ! $year ) throw new Exception( __( 'Academic year was not found.', 'olama-pdf-tools' ), 404 );
-        $semester = \Olama_School_Academic::get_semester( $semesterId );
+        $semester = \olama_core()->academic_calendar()->semester( $semesterId );
         if ( ! $semester || (int)$semester->academic_year_id !== $yearId ) throw new Exception( __( 'Semester does not belong to the selected academic year.', 'olama-pdf-tools' ), 422 );
         $grade = \Olama_School_Grade::get_grade( $gradeId );
         if ( ! $grade ) throw new Exception( __( 'Grade was not found.', 'olama-pdf-tools' ), 404 );
