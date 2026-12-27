@@ -51,52 +51,76 @@ $zipAvailable = \Olama\PdfTools\Infrastructure\ZipService::isAvailable();
 
     <!-- Tab Navigation -->
     <nav class="nav-tab-wrapper olama-pdf-tabs" role="tablist">
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_split')) : ?>
         <button type="button" class="nav-tab nav-tab-active" id="tab-split" role="tab" aria-selected="true" aria-controls="panel-split">
             <?php esc_html_e( 'Split PDF', 'olama-pdf-tools' ); ?>
         </button>
+        <?php endif; ?>
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_split_books')) : ?>
         <button type="button" class="nav-tab" id="tab-split-books" role="tab" aria-selected="false" aria-controls="panel-split-books">
             <?php esc_html_e( 'Split Books', 'olama-pdf-tools' ); ?>
         </button>
+        <?php endif; ?>
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_book_projects')) : ?>
         <button type="button" class="nav-tab" id="tab-book-projects" role="tab" aria-selected="false" aria-controls="panel-book-projects">
             <?php esc_html_e( 'Book Projects', 'olama-pdf-tools' ); ?>
         </button>
+        <?php endif; ?>
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_jobs')) : ?>
         <button type="button" class="nav-tab" id="tab-jobs" role="tab" aria-selected="false" aria-controls="panel-jobs">
             <?php esc_html_e( 'Recent Jobs', 'olama-pdf-tools' ); ?>
         </button>
-        <?php if ( current_user_can( 'manage_options' ) ) : ?>
+        <?php endif; ?>
+        <?php if ( current_user_can( 'manage_options' ) || class_exists('Olama_Users_Navigation') ) : ?>
+            <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_watermark_profiles')) : ?>
             <button type="button" class="nav-tab" id="tab-watermark-profiles" role="tab" aria-selected="false" aria-controls="panel-watermark-profiles"><?php esc_html_e('Watermark Profiles','olama-pdf-tools'); ?></button>
+            <?php endif; ?>
+            <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_settings')) : ?>
             <button type="button" class="nav-tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings">
                 <?php esc_html_e( 'Settings & Diagnostics', 'olama-pdf-tools' ); ?>
             </button>
+            <?php endif; ?>
         <?php endif; ?>
     </nav>
 
     <!-- Tab Panels -->
     <div class="olama-pdf-panels">
         <!-- Panel 1: Split PDF -->
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_split')) : ?>
         <div class="olama-pdf-panel panel-active" id="panel-split" role="tabpanel" aria-labelledby="tab-split">
             <?php include OLAMA_PDF_TOOLS_PATH . 'templates/split-tab.php'; ?>
         </div>
+        <?php endif; ?>
 
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_split_books')) : ?>
         <div class="olama-pdf-panel" id="panel-split-books" role="tabpanel" aria-labelledby="tab-split-books">
             <?php include OLAMA_PDF_TOOLS_PATH . 'templates/split-books-tab.php'; ?>
         </div>
+        <?php endif; ?>
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_book_projects')) : ?>
         <div class="olama-pdf-panel" id="panel-book-projects" role="tabpanel" aria-labelledby="tab-book-projects">
             <?php include OLAMA_PDF_TOOLS_PATH . 'templates/book-projects-tab.php'; ?>
         </div>
+        <?php endif; ?>
 
         <!-- Panel 2: Recent Jobs -->
+        <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_jobs')) : ?>
         <div class="olama-pdf-panel" id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs">
             <?php include OLAMA_PDF_TOOLS_PATH . 'templates/jobs-tab.php'; ?>
         </div>
+        <?php endif; ?>
 
         <!-- Panel 3: Settings & Diagnostics -->
-        <?php if ( current_user_can( 'manage_options' ) ) : ?>
+        <?php if ( current_user_can( 'manage_options' ) || class_exists('Olama_Users_Navigation') ) : ?>
+            <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_watermark_profiles')) : ?>
             <div class="olama-pdf-panel" id="panel-watermark-profiles" role="tabpanel" aria-labelledby="tab-watermark-profiles"><?php include OLAMA_PDF_TOOLS_PATH.'templates/watermark-profiles-tab.php'; ?></div>
+            <?php endif; ?>
+            <?php if (!class_exists('Olama_Users_Navigation') || current_user_can('olama_page_pdf_tools_tab_settings')) : ?>
             <div class="olama-pdf-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings">
                 <?php include OLAMA_PDF_TOOLS_PATH . 'templates/settings-diagnostics-tab.php'; ?>
-                <?php include OLAMA_PDF_TOOLS_PATH . 'templates/google-drive-settings.php'; ?>
+                <?php if (current_user_can('manage_options')) include OLAMA_PDF_TOOLS_PATH . 'templates/google-drive-settings.php'; ?>
             </div>
+            <?php endif; ?>
         <?php endif; ?>
     </div>
 </div>

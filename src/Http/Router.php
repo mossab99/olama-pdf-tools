@@ -135,7 +135,19 @@ class Router {
      * Standard capability check for PDF Tools usage.
      */
     public static function checkUserPermission( WP_REST_Request $request ): bool {
-        return current_user_can( 'manage_olama_pdf_tools' );
+        if (!current_user_can('manage_olama_pdf_tools')) return false;
+        if (!class_exists('Olama_Users_Navigation')) return true;
+        if (!current_user_can('olama_page_pdf_tools')) return false;
+        $tabs = \Olama_Users_Navigation::allowed_tabs('olama-pdf-tools');
+        $route = substr($request->get_route(), strlen('/' . self::NAMESPACE));
+        if ($route === '/upload') return isset($tabs['split']);
+        if ($route === '/books/upload') return isset($tabs['split-books']);
+        if ($route === '/books/projects') return isset($tabs['book-projects']);
+        if ($route === '/jobs' && $request->get_method() === 'GET') return isset($tabs['jobs']);
+        if (strpos($route, '/books/') === 0 || strpos($route, '/academic/') === 0 || strpos($route, '/drive/') === 0) {
+            return isset($tabs['split-books']) || isset($tabs['book-projects']);
+        }
+        return isset($tabs['split']) || isset($tabs['split-books']) || isset($tabs['jobs']) || isset($tabs['book-projects']);
     }
 
     /**

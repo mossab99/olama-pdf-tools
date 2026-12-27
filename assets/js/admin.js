@@ -43,8 +43,9 @@ document.addEventListener( 'DOMContentLoaded', function() {
         const panels = document.querySelectorAll( '.olama-pdf-panel' );
 
         // Initial setup from localized config (url state tab parameters)
-        if ( olamaPdfTools.defaultTab ) {
-            switchTab( olamaPdfTools.defaultTab );
+        if ( tabs.length ) {
+            const selected = Array.from(tabs).find(tab => tab.id === 'tab-' + olamaPdfTools.defaultTab);
+            switchTab((selected || tabs[0]).id.slice(4));
         }
 
         tabs.forEach( tab => {
