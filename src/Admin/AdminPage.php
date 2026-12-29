@@ -47,7 +47,7 @@ class AdminPage {
             'maxOutputs'    => (int) Settings::get( 'max_output_files' ),
             'adminUrl'      => esc_url( admin_url( 'admin-post.php' ) ),
             'defaultTab'    => isset( $_GET['tab'] ) ? sanitize_text_field( $_GET['tab'] ) : 'split',
-            'isRtl'         => is_rtl(),
+            'isRtl'         => (function_exists('olama_erp_rtl') ? olama_erp_rtl() : is_rtl()),
             'bookSettings'  => [
                 'enabled' => (bool) Settings::get( 'enable_split_books' ),
                 'filenameTemplate' => (string) Settings::get( 'book_filename_template' ),
